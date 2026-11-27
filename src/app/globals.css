@@ -2,6 +2,10 @@
 
 /* Design tokens tema Gerak. Ganti di sini untuk mengubah warna dan font. */
 @theme {
+  /* Warna logo All Fill Dev, disesuaikan dengan tema. */
+  --color-logo: #ff4b12;
+  --color-logo-light: #ffffff;
+
   --color-ink: #0e0e0e;
   --color-body: #3a3a3a;
   --color-muted: #4a4a4a;
@@ -81,6 +85,16 @@
 
 .lift img { transition: transform 300ms ease; }
 .lift:hover img { transform: scale(1.04); }
+
+/* Logo All Fill Dev satu warna: bentuk dari PNG (mask), warna dari token --color-logo. */
+.afd-logo-mark {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background-color: currentColor;
+  -webkit-mask: url('/brand/allfilldev-logo.png') center / contain no-repeat;
+  mask: url('/brand/allfilldev-logo.png') center / contain no-repeat;
+}
 
 /* Cincin berdenyut di tombol ShowcaseCTA, sama dengan tema showcase lain. */
 @keyframes wa-ring {

@@ -27,6 +27,7 @@ Semua konten ada di `src/content/`:
 - `site.ts`: nama toko, kontak, pengumuman, batas gratis ongkir, kode promo, menu, FAQ, cerita brand, poin kain, tile gaya, foto #GerakBareng, opsi kirim dan bayar
 - `products.ts`: produk, harga, harga coret, warna (dengan foto per warna), ukuran, ukuran habis, galeri tambahan
 - `catalog.ts`: daftar koleksi, kategori beranda, urutan, tabel panduan ukuran (atasan, celana, sepatu), ulasan contoh
+- Logo All Fill Dev: satu warna, ganti warnanya lewat token `--color-logo` (dan `--color-logo-light` untuk latar gelap) di `src/app/globals.css`
 - Warna dan font: `src/app/globals.css` (blok `@theme`)
 
 ## Gambar
@@ -51,4 +52,4 @@ Gambar di `public/images/` hasil generate dari dokumen "Prompt Generate Gambar: 
 Titik di foto Set akhir pekan diatur di `LOOK_PINS` (`src/sections/HomeInteractive.tsx`). Setelah mengganti gambar, hapus folder `.next` supaya cache gambar lama tidak terpakai.
 
 ## Deploy
-URL di `src/content/site.ts` (`site.url`) diisi `https://tema15.allfilldev.com`. Ganti kalau subdomainnya berbeda.
+URL di `src/content/site.ts` (`site.url`) diisi `https://tema16.allfilldev.com`. Ganti kalau subdomainnya berbeda.

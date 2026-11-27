@@ -3,7 +3,7 @@ export const site = {
   tagline: 'Pakaian harian buatan Bandung',
   description:
     'Gerak membuat pakaian harian buatan Bandung: kaos, kemeja, outer, celana, sepatu, dan aksesoris, plus lini olahraga. Pesan lewat WhatsApp, dikirim ke seluruh Indonesia.',
-  url: 'https://tema15.allfilldev.com',
+  url: 'https://tema16.allfilldev.com',
   city: 'Bandung',
   contact: {
     whatsapp: '62895326422692',

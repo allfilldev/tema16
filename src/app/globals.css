@@ -1,0 +1,108 @@
+@import 'tailwindcss';
+
+/* Design tokens tema Gerak. Ganti di sini untuk mengubah warna dan font. */
+@theme {
+  --color-ink: #0e0e0e;
+  --color-body: #3a3a3a;
+  --color-muted: #4a4a4a;
+  --color-subtle: #5e5e5e;
+  --color-faint: #767676;
+  --color-line: #e2e2e2;
+  --color-line-2: #d4d4d4;
+  --color-field: #c9c9c9;
+  --color-soft: #f2f2f2;
+  --color-card: #efefef;
+  --color-photo: #d3d6da;
+  --color-accent: #ff4b12;
+  /* Versi gelap aksen untuk teks kecil di latar putih (kontras cukup). */
+  --color-accent-ink: #c2330a;
+
+  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+}
+
+:root {
+  --header-h: 64px;
+  --gutter: clamp(1.25rem, 3.4vw, 2.5rem);
+}
+
+@layer base {
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body { @apply bg-white text-ink font-sans antialiased; font-size: 15px; line-height: 1.5; }
+  ::selection { background: var(--color-accent); color: var(--color-ink); }
+  :focus-visible { outline: 2px solid var(--color-ink); outline-offset: 3px; }
+  summary { list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  [id] { scroll-margin-top: calc(var(--header-h) + 24px); }
+  button { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+}
+
+@utility container-page {
+  width: 100%;
+  max-width: 85rem;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* Judul kondensasi tebal kapital, ciri utama tema Gerak. */
+@utility cond {
+  font-stretch: 62%;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0;
+}
+
+@utility btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  min-height: 3rem;
+  padding-inline: 1.5rem;
+  font-stretch: 62%;
+  font-weight: 800;
+  font-size: 1.125rem;
+  text-transform: uppercase;
+  transition: background-color 150ms, color 150ms, border-color 150ms;
+}
+
+@utility pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.5rem;
+  padding-inline: 1.125rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  border: 1px solid var(--color-line-2);
+  background: #fff;
+  transition: background-color 150ms, color 150ms, border-color 150ms;
+}
+
+.lift img { transition: transform 300ms ease; }
+.lift:hover img { transform: scale(1.04); }
+
+/* Cincin berdenyut di tombol ShowcaseCTA, sama dengan tema showcase lain. */
+@keyframes wa-ring {
+  0% {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  70%,
+  100% {
+    transform: scale(1.25, 1.6);
+    opacity: 0;
+  }
+}
+
+.wa-ring {
+  animation: wa-ring 1.8s ease-out infinite;
+}
+
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}

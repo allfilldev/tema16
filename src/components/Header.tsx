@@ -79,7 +79,7 @@ export function Header() {
             <Link href="/keranjang" aria-label={ready && count ? `Keranjang, ${count} item` : 'Keranjang'} className="relative inline-flex size-11 items-center justify-center">
               <Icon name="bag" size={22} stroke={2} />
               {ready && count > 0 && (
-                <span className="absolute top-0.5 right-0 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-accent px-1 text-[11px] font-extrabold">{count}</span>
+                <span key={count} className="cart-bump absolute top-0.5 right-0 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-accent px-1 text-[11px] font-extrabold">{count}</span>
               )}
             </Link>
           </div>

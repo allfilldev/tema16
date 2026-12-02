@@ -40,7 +40,7 @@ export function NewArrivals({ products }: { products: Product[] }) {
       label="Produk"
       title={
         <div className="flex items-baseline gap-4">
-          <h2 className="cond text-4xl leading-none sm:text-5xl">Baru rilis</h2>
+          <h2 data-reveal="" className="cond text-4xl leading-none sm:text-5xl">Baru rilis</h2>
           <Link href="/koleksi?urut=terbaru" className="text-sm font-semibold underline-offset-4 hover:underline">Lihat semua</Link>
         </div>
       }
@@ -60,10 +60,10 @@ export function ActivityTiles() {
   return (
     <section className="container-page pt-24 lg:pt-28">
       <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
-        <h2 className="cond text-4xl leading-none sm:text-5xl">Mau ke mana hari ini?</h2>
+        <h2 data-reveal="" className="cond text-4xl leading-none sm:text-5xl">Mau ke mana hari ini?</h2>
         <GenderToggle value={g} onChange={setG} label="Pilih kategori wanita atau pria" />
       </div>
-      <div className="grid grid-cols-2 gap-1.5 lg:grid-cols-4">
+      <div data-reveal-stagger="" className="grid grid-cols-2 gap-1.5 lg:grid-cols-4">
         {styles.map((a) => (
           <Link key={a.id} href={`/koleksi/${g}?gaya=${a.id}`} className="lift block">
             <div className="relative aspect-[3/4] overflow-hidden bg-photo">
@@ -105,7 +105,7 @@ export function ShopTheLook({ items, image }: { items: { product: Product; color
       </div>
       <div>
         <p className="mb-2.5 text-sm font-semibold text-muted">Satu set, siap jalan</p>
-        <h2 className="cond mb-3 text-5xl leading-[0.95] sm:text-6xl">Set akhir pekan</h2>
+        <h2 data-reveal="" className="cond mb-3 text-5xl leading-[0.95] sm:text-6xl">Set akhir pekan</h2>
         <p className="mb-6 text-muted">Tiga item yang paling sering dibeli bersamaan. Pilih ukuran masing-masing, lalu masukkan sekaligus.</p>
         {items.map(({ product: p, colorIndex }, i) => {
           const color = p.colors[colorIndex];

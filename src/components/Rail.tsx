@@ -27,6 +27,7 @@ export function Rail({ title, label, extra, children, className }: { title: Reac
       </div>
       <div
         ref={ref}
+        data-reveal-stagger=""
         className={cn('no-scrollbar flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-pl-[var(--gutter)] pr-[var(--gutter)] pl-[var(--gutter)] lg:pl-[max(var(--gutter),calc((100%-80rem)/2))]')}
       >
         {children}

@@ -25,7 +25,7 @@ export function Reviews({ rating, count, reviews, apparel, waHref }: { rating: n
   return (
     <section id="ulasan" className="container-page grid items-start gap-10 pt-24 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] lg:gap-14">
       <div>
-        <h2 className="cond mb-4 text-5xl leading-none">Ulasan</h2>
+        <h2 data-reveal="" className="cond mb-4 text-5xl leading-none">Ulasan</h2>
         <div className="flex items-baseline gap-3">
           <span className="cond text-8xl leading-[0.9]">{rating.toFixed(1)}</span>
           <span>
@@ -33,7 +33,7 @@ export function Reviews({ rating, count, reviews, apparel, waHref }: { rating: n
             <span className="text-sm text-subtle">dari {count} ulasan</span>
           </span>
         </div>
-        <div className="mt-5 mb-6 grid gap-1.5 text-[13px]">
+        <div data-reveal-stagger="" className="mt-5 mb-6 grid gap-1.5 text-[13px]">
           {BARS.map((b) => (
             <div key={b.star} className="grid grid-cols-[24px_1fr_36px] items-center gap-2.5">
               <span>{b.star}★</span>
@@ -58,7 +58,7 @@ export function Reviews({ rating, count, reviews, apparel, waHref }: { rating: n
         <a href={waHref} target="_blank" rel="noopener noreferrer" className="btn border border-ink hover:bg-ink hover:text-white">Kirim ulasan via WhatsApp</a>
       </div>
       <div>
-        <div role="group" aria-label="Filter ulasan" className="mb-2 flex flex-wrap gap-1.5">
+        <div data-reveal-stagger="" role="group" aria-label="Filter ulasan" className="mb-2 flex flex-wrap gap-1.5">
           {filters.map((x) => (
             <button key={x.id} type="button" aria-pressed={f === x.id} onClick={() => setF(x.id)} className={cn('pill', f === x.id && 'border-ink bg-ink text-white')}>
               {x.label}
@@ -75,7 +75,7 @@ export function Reviews({ rating, count, reviews, apparel, waHref }: { rating: n
               <p className="mt-1.5 mb-1 font-bold">{r.title}</p>
               <p className="mb-2.5 text-body">{r.text}</p>
               {r.photos.length > 0 && (
-                <div className="mb-2.5 flex gap-1.5">
+                <div data-reveal-stagger="" className="mb-2.5 flex gap-1.5">
                   {r.photos.map((src, i) => (
                     <span key={src} className="relative size-[72px] bg-photo">
                       <Image src={src} alt={`Foto ulasan ${r.who.split(',')[0]} ${i + 1}`} fill sizes="72px" className="object-cover" />

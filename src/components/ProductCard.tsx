@@ -25,17 +25,20 @@ export function ProductCard({ product: p, tagAt = 'top', quick, wish, sizes = '(
   const pct = savePct(p.price, p.compareAt);
   const tag = pct ? `-${pct}%` : p.badge;
   const color = p.colors[0];
+  const alt = p.colors[1];
 
   return (
-    <div className={cn('group relative', className)}>
-      <Link href={`/produk/${p.slug}`} className="lift block">
-        <div className="relative aspect-[4/5] overflow-hidden bg-card">
-          <Image src={color.image} alt={`${p.name} warna ${color.name}`} fill sizes={sizes} className="object-cover" />
-          {tag && <Tag sale={!!pct} className={cn('absolute left-2.5', tagAt === 'top' ? 'top-2.5' : 'bottom-2.5')}>{tag}</Tag>}
+    <div className={cn('pc group relative', className)}>
+      <Link href={`/produk/${p.slug}`} className="block">
+        <div className="pc-shine relative aspect-[4/5] overflow-hidden bg-card">
+          <Image src={color.image} alt={`${p.name} warna ${color.name}`} fill sizes={sizes} className="pc-img object-cover" />
+          {/* Saat hover, foto berganti ke warna kedua. */}
+          {alt && <Image src={alt.image} alt="" aria-hidden fill sizes={sizes} className="pc-alt object-cover" />}
+          {tag && <Tag sale={!!pct} className={cn('pc-tag absolute left-2.5', tagAt === 'top' ? 'top-2.5' : 'bottom-2.5')}>{tag}</Tag>}
         </div>
         <div className="mt-2.5 flex gap-1.5" aria-label={`${p.colors.length} warna`}>
           {p.colors.map((c) => (
-            <span key={c.name} title={c.name} className="size-3.5 border border-[#cfcfcf]" style={{ background: c.hex }} />
+            <span key={c.name} title={c.name} className="size-3.5 border border-[#cfcfcf] transition-transform duration-300 group-hover:scale-110" style={{ background: c.hex }} />
           ))}
         </div>
         <div className="mt-2 flex justify-between gap-2">
@@ -49,8 +52,8 @@ export function ProductCard({ product: p, tagAt = 'top', quick, wish, sizes = '(
       </Link>
       {wish && <WishButton slug={p.slug} name={p.name} className="absolute top-2.5 right-2.5" />}
       {quick && p.sizes.length > 1 && (
-        <div className="pointer-events-none absolute inset-x-0 top-0 hidden aspect-[4/5] items-end px-2.5 pb-2.5 group-focus-within:flex group-hover:flex">
-          <div className="pointer-events-auto w-full bg-white p-2.5">
+        <div className="pointer-events-none absolute inset-x-0 top-0 z-10 flex aspect-[4/5] items-end px-2.5 pb-2.5">
+          <div className="pc-cta w-full bg-white p-2.5">
             <p className="mb-2 text-[13px] font-semibold">Tambah cepat</p>
             <div className="grid grid-cols-6 gap-1">
               {p.sizes.map((s) => {
@@ -62,7 +65,7 @@ export function ProductCard({ product: p, tagAt = 'top', quick, wish, sizes = '(
                     disabled={sold}
                     aria-label={`Tambah ${p.name} ukuran ${s}`}
                     onClick={() => add(quickItem(p, s))}
-                    className="border border-line-2 py-1.5 text-[13px] hover:bg-ink hover:text-white disabled:border-line disabled:text-[#aaaaaa] disabled:line-through disabled:hover:bg-white"
+                    className="press border border-line-2 py-1.5 text-[13px] hover:bg-ink hover:text-white disabled:border-line disabled:text-[#aaaaaa] disabled:line-through disabled:hover:bg-white"
                   >
                     {s}
                   </button>

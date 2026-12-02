@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Icon } from '@/components/Icon';
@@ -23,12 +24,12 @@ export default function HomePage() {
   return (
     <>
       <section className="container-page pt-12 pb-10 text-center sm:pt-[52px] sm:pb-11">
-        <p className="mb-3.5 text-sm font-semibold">
-          <span className="mr-2 inline-block size-2 rounded-full bg-accent" />
+        <p className="hero-in mb-3.5 text-sm font-semibold">
+          <span className="mr-2 inline-block size-2 animate-pulse rounded-full bg-accent" />
           Koleksi Linen sudah rilis
         </p>
         <h1 className="cond text-[clamp(3.5rem,10.5vw,8.5rem)] leading-[0.9]">Dibuat untuk bergerak</h1>
-        <p className="mx-auto mt-4.5 max-w-[560px] text-[17px] text-muted">Pakaian harian buatan Bandung. Kaos, kemeja, outer, dan sepatu yang nyaman dari pagi sampai malam, dan tetap rapi setelah dicuci berkali-kali.</p>
+        <p style={{ '--d': 2 } as CSSProperties} className="hero-in mx-auto mt-4.5 max-w-[560px] text-[17px] text-muted">Pakaian harian buatan Bandung. Kaos, kemeja, outer, dan sepatu yang nyaman dari pagi sampai malam, dan tetap rapi setelah dicuci berkali-kali.</p>
       </section>
 
       <section className="grid gap-1.5 px-1.5 sm:grid-cols-2">
@@ -37,13 +38,13 @@ export default function HomePage() {
           { href: '/koleksi/pria', label: 'Belanja pria', image: '/images/hero-pria.webp', alt: 'Pria memakai jaket coach hitam, kaos putih, dan chino abu arang di studio abu muda' },
         ].map((t, i) => (
           <Link key={t.href} href={t.href} className="group relative flex aspect-[1200/1150] items-center justify-center overflow-hidden bg-photo sm:aspect-auto sm:h-[clamp(420px,47vw,680px)]">
-            <Image src={t.image} alt={t.alt} fill priority={i === 0} sizes="(min-width: 640px) 50vw, 100vw" className="object-cover" />
-            <span className="cond relative bg-white px-7.5 py-3 text-[22px] transition-colors group-hover:bg-ink group-hover:text-white">{t.label}</span>
+            <Image src={t.image} alt={t.alt} fill priority={i === 0} sizes="(min-width: 640px) 50vw, 100vw" className="hero-zoom object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
+            <span style={{ '--d': 3 + i } as CSSProperties} className="hero-in cond relative bg-white px-7.5 py-3 text-[22px] transition-colors group-hover:bg-ink group-hover:text-white">{t.label}</span>
           </Link>
         ))}
       </section>
 
-      <div className="cond mt-1.5 flex flex-wrap justify-center gap-x-10 gap-y-1 bg-ink px-6 py-3.5 text-lg text-white sm:text-xl">
+      <div data-reveal-stagger="" className="cond mt-1.5 flex flex-wrap justify-center gap-x-10 gap-y-1 bg-ink px-6 py-3.5 text-lg text-white sm:text-xl">
         {usps.map((u, i) => (
           <span key={u} className="flex items-center gap-10">
             {i > 0 && <span aria-hidden="true" className="hidden text-accent sm:inline">/</span>}
@@ -69,7 +70,7 @@ export default function HomePage() {
           <Image src="/images/editorial-koleksi.webp" alt="Wanita berjalan di gang Bandung memakai kemeja linen zaitun, kulot hitam, dan sneakers kanvas putih" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
           <div className="relative w-full max-w-[420px] bg-white p-6 sm:p-8">
             <span className="cond inline-block bg-accent px-2.5 py-0.5 text-[15px]">Koleksi Linen</span>
-            <h2 className="cond mt-3.5 mb-2.5 text-5xl leading-[0.92] sm:text-6xl">Adem dipakai seharian</h2>
+            <h2 data-reveal="" className="cond mt-3.5 mb-2.5 text-5xl leading-[0.92] sm:text-6xl">Adem dipakai seharian</h2>
             <p className="mb-5.5 text-muted">Kemeja linen, kulot, dan sneakers kanvas untuk cuaca tropis. Ringan, tidak gerah, dan gampang dipadukan.</p>
             <div className="flex items-center justify-between gap-4">
               <p className="text-lg font-bold">Mulai {rupiah(Math.min(...linen.map((s) => s.price)))}</p>
@@ -77,7 +78,7 @@ export default function HomePage() {
             </div>
           </div>
         </div>
-        <div className="grid grid-cols-2 gap-4">
+        <div data-reveal-stagger="" className="grid grid-cols-2 gap-4">
           {linen.map((s) => (
             <Link key={s.slug} href={`/produk/${s.slug}`} className="lift group flex flex-col border border-[#e6e6e6] p-2.5 transition-colors hover:border-ink">
               <span className="relative block aspect-[4/5] overflow-hidden bg-card">
@@ -96,13 +97,13 @@ export default function HomePage() {
       <section id="cerita" className="mt-24 bg-accent lg:mt-26">
         <div className="container-page py-18 lg:py-22">
           <div className="flex flex-wrap items-end gap-x-18 gap-y-8">
-            <h2 className="cond flex-[1.3_1_520px] text-[clamp(3rem,6.2vw,5.5rem)] leading-[0.92]">{story.title}</h2>
+            <h2 data-reveal="" className="cond flex-[1.3_1_520px] text-[clamp(3rem,6.2vw,5.5rem)] leading-[0.92]">{story.title}</h2>
             <div className="flex-[1_1_380px]">
               <p className="mb-6 text-[17px]">{story.text}</p>
               <Link href="/koleksi" className="btn bg-ink px-7 text-xl text-white hover:bg-black">Lihat semua produk</Link>
             </div>
           </div>
-          <div className="mt-14 grid gap-8 sm:grid-cols-3">
+          <div data-reveal-stagger="" className="mt-14 grid gap-8 sm:grid-cols-3">
             {story.stats.map((s) => (
               <div key={s.big} className="border-t-2 border-ink pt-4">
                 <p className="cond text-5xl leading-none sm:text-[56px]">{s.big}</p>
@@ -116,11 +117,11 @@ export default function HomePage() {
       <section id="kain" className="bg-soft">
         <div className="container-page py-20 text-center lg:py-24">
           <p className="mb-2.5 text-sm font-semibold text-muted">Lini olahraga · Teknologi kain</p>
-          <h2 className="cond mb-2.5 text-5xl leading-[0.95] sm:text-[64px]">Kain yang ikut kerja keras</h2>
+          <h2 data-reveal="" className="cond mb-2.5 text-5xl leading-[0.95] sm:text-[64px]">Kain yang ikut kerja keras</h2>
           <p className="mx-auto max-w-[520px] text-muted">Satu kaos, empat detail yang membuatnya beda dari kaos olahraga biasa.</p>
           <div className="relative mx-auto mt-10 max-w-[1100px] lg:h-[500px]">
             <Image src="/images/kain-dryfit.webp" alt="Kaos Lari DryFit" width={1000} height={1000} sizes="460px" className="mx-auto w-[min(80vw,460px)] lg:absolute lg:top-0 lg:left-1/2 lg:-translate-x-1/2" />
-            <ol className="mt-8 grid gap-6 text-left sm:grid-cols-2 lg:mt-0 lg:block">
+            <ol data-reveal-stagger="" className="mt-8 grid gap-6 text-left sm:grid-cols-2 lg:mt-0 lg:block">
               {fabricPoints.map((f, i) => {
                 const right = i >= 2;
                 const top = i % 2 === 0 ? 'lg:top-[70px]' : 'lg:top-[300px]';
@@ -144,11 +145,11 @@ export default function HomePage() {
 
       <section className="container-page grid items-start gap-10 pt-24 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16 lg:pt-28">
         <div>
-          <h2 className="cond mb-3.5 text-5xl leading-[0.92] sm:text-[64px]">Paling laris minggu ini</h2>
+          <h2 data-reveal="" className="cond mb-3.5 text-5xl leading-[0.92] sm:text-[64px]">Paling laris minggu ini</h2>
           <p className="mb-7 max-w-[360px] text-muted">Empat produk yang paling sering dipesan ulang oleh pelanggan kami.</p>
           <Link href="/koleksi" className="btn border border-ink hover:bg-ink hover:text-white">Lihat semua terlaris</Link>
         </div>
-        <ol>
+        <ol data-reveal-stagger="">
           {best.map((b, i) => (
             <li key={b.slug} className="flex items-center gap-4 border-b border-line py-3.5 sm:gap-6">
               <span className="cond w-10 shrink-0 text-4xl leading-none text-accent-ink sm:w-16 sm:text-[56px]">{String(i + 1).padStart(2, '0')}</span>
@@ -171,7 +172,7 @@ export default function HomePage() {
 
       <section id="gerak-bareng" className="container-page pt-24 lg:pt-28">
         <div className="mb-6 flex flex-wrap items-baseline justify-between gap-4">
-          <h2 className="cond text-4xl leading-none sm:text-5xl">#GerakBareng</h2>
+          <h2 data-reveal="" className="cond text-4xl leading-none sm:text-5xl">#GerakBareng</h2>
           <p className="text-muted">Tandai @gerak di Instagram, fotomu bisa muncul di sini.</p>
         </div>
         <div className="grid grid-cols-2 gap-1.5 lg:grid-cols-4 lg:grid-rows-[230px_230px]">
@@ -192,8 +193,8 @@ export default function HomePage() {
 
       <section className="container-page grid items-start gap-12 py-24 lg:grid-cols-2 lg:gap-14 lg:py-28">
         <div id="cara-pesan" className="border-2 border-ink p-6 sm:p-9">
-          <h2 className="cond mb-5 text-4xl leading-none sm:text-[44px]">Cara pesan</h2>
-          <ol className="mb-7 grid gap-4">
+          <h2 data-reveal="" className="cond mb-5 text-4xl leading-none sm:text-[44px]">Cara pesan</h2>
+          <ol data-reveal-stagger="" className="mb-7 grid gap-4">
             {orderSteps.map((s, i) => (
               <li key={s} className="flex gap-4">
                 <span className="cond text-[28px] leading-none text-accent-ink">{String(i + 1).padStart(2, '0')}</span>
@@ -206,7 +207,7 @@ export default function HomePage() {
           </a>
         </div>
         <div id="faq">
-          <h2 className="cond mb-3 text-4xl leading-none sm:text-[44px]">Pertanyaan umum</h2>
+          <h2 data-reveal="" className="cond mb-3 text-4xl leading-none sm:text-[44px]">Pertanyaan umum</h2>
           {faqs.map((f) => (
             <details key={f.q} className="group border-b border-line py-4">
               <summary className="flex cursor-pointer justify-between gap-4 font-semibold">
@@ -225,7 +226,7 @@ export default function HomePage() {
       <section className="bg-accent">
         <div className="container-page flex flex-wrap items-center justify-between gap-7 py-16">
           <div>
-            <h2 className="cond mb-1.5 text-5xl leading-[0.95] sm:text-[56px]">Baru di Gerak? Diskon 10%</h2>
+            <h2 data-reveal="" className="cond mb-1.5 text-5xl leading-[0.95] sm:text-[56px]">Baru di Gerak? Diskon 10%</h2>
             <p className="text-base">Daftar untuk dapat kode diskon pesanan pertama dan kabar rilis terbaru.</p>
           </div>
           <NewsletterForm />
